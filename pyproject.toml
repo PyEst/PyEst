@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyest"
+version = "1.0.0"
+description = "PyEst — ferramenta de análise estatística (PyQt6/MVVM)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "PyQt6>=6.7",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "python-dateutil",
+    "scipy",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pyinstaller",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
