@@ -1,82 +1,135 @@
 # PyEst
 
-![Alt Text](https://github.com/PyEst/pyest.github.io/blob/master/logo.png)
+[![Última release](https://img.shields.io/github/v/release/PyEst/PyEst?label=última%20release&color=blue)](https://github.com/PyEst/PyEst/releases/latest)
+[![Downloads Linux](https://img.shields.io/github/downloads/PyEst/PyEst/PyEst-linux.zip?label=downloads%20Linux)](https://github.com/PyEst/PyEst/releases/latest/download/PyEst-linux.zip)
+[![Downloads Windows](https://img.shields.io/github/downloads/PyEst/PyEst/PyEst-windows.zip?label=downloads%20Windows)](https://github.com/PyEst/PyEst/releases/latest/download/PyEst-windows.zip)
+[![CI](https://github.com/PyEst/PyEst/actions/workflows/ci.yml/badge.svg)](https://github.com/PyEst/PyEst/actions/workflows/ci.yml)
 
-PyEst é uma ferramenta para tratamento estatístico desenvolvida em Python. Proposta por [Jackson Osvaldo da Silva Braga](https://jacksonosvaldo.github.io), a aplicação pretende ser útil em diversas áreas, dinamizando o tratamento e análise de dados, sejam eles ambientais ou não.
+Ferramenta **desktop e offline** de análise estatística desenvolvida em Python por
+[Jackson Osvaldo da Silva Braga](https://jacksonosvaldo.github.io), útil em diversas
+áreas — incluindo análise de dados ambientais — para dinamizar o tratamento e a
+análise de dados tabulados (CSV).
 
-Em sua primeira versão (0.1), tornada pública em 25 de maio de 2018, ainda temos alguns bugs não resolvidos e outros que, com o decorrer do tempo, surgirão. Esperamos que a comunidade, seja ela científica, de programadores ou de curiosos sobre o assunto, colaborem com a proposta da aplicação, ajudando a melhorar e aprimorar o software.
+> Os links acima apontam **sempre para a release mais recente**: baixar
+> `releases/latest/download/...` dispensa procurar a versão certa na página de releases.
 
-# Windows
+## Download (sempre a última versão)
 
-[Download Windows](https://github.com/PyEst/PyEst/releases)
+| Plataforma | Arquivo | Link direto |
+| --- | --- | --- |
+| Linux (64 bits) | `PyEst-linux.zip` → binário único `PyEst` | [Baixar](https://github.com/PyEst/PyEst/releases/latest/download/PyEst-linux.zip) |
+| Windows (64 bits) | `PyEst-windows.zip` → executável único `PyEst-windows.exe` | [Baixar](https://github.com/PyEst/PyEst/releases/latest/download/PyEst-windows.zip) |
 
-Para Executar o software em ambiente Windows, é necessário a instalação da linguagem [Python](https://python.org), versão 3.5.
+Não é preciso instalar Python nem nenhuma biblioteca: descompacte e execute o binário.
 
-## Instalação da Linguagem de Programação Python
+- **Linux:** `./PyEst` (requer glibc ≥ 2.35 — builds do Ubuntu 22.04+).
+- **Windows:** execute `PyEst-windows.exe`. No Wine, o ICU já vem embutido no executável.
 
-Para instalar a linguagem em ambiente Windows, atentando-se a arquitetura da máquina, se 32 bits ou 64 bits, deve-se seguir os seguintes passos.
+## O que a aplicação faz
 
-**1º Passo**: Download do Instalador
+1. **Carrega um CSV** (primeira linha = nomes das colunas, sem espaços/acento nas
+   variáveis) e mostra a planilha completa em uma **tabela estilo SPSS**.
+2. **Calcula estatísticas** pelos menus: tendência central (média, mediana, quantil,
+   moda), dispersão (amplitude, variância, desvio padrão, desvio absoluto,
+   covariância, correlação) e inferência (regressão linear com seleção de X/Y).
+3. Apresenta cada resultado como **tabela titulada e formatada** (variável × estatística),
+   exportável em texto por **Arquivo → Salvar**.
+4. **Gera gráficos** (barras, barras empilhadas, histograma, boxplot, dispersão,
+   KDE e cumulativo) e permite **salvar a figura** em PNG, SVG ou PDF.
 
-Python 64 Bits | Python 32 Bits
------------- | -------------
-[python-3.5.3-amd64.exe](https://www.python.org/ftp/python/3.5.3/python-3.5.3-amd64.exe) | [python-3.5.3.exe](https://www.python.org/ftp/python/3.5.3/python-3.5.3.exe)
+Há um CSV de exemplo em [`dev/dados_exemplo.csv`](dev/dados_exemplo.csv) (20 registros:
+`idade`, `altura`, `peso`, `temperatura`) para testar tudo isso.
 
-**2º Passo**: Executando Instalador
-
-Após concluído o download, execute o instalador em modo administrativo. O sistema perguntará se você deseja prosseguir àquela operação. Clique em "sim" e aguarde.
-
-Deixe marcada a opção para adicionar os caminhos das pastas da linguagem às variáveis de ambiente do sistema. Marque a opção relativa a instalação padrão e prossiga.
-
-Clique em prosseguir e aguarde a instalação terminar.
-
-Caso a explicação acima esteja confusa, veja o tutorial gravado por mim de título [*PyEst - Instalação em Ambiente Windows*](https://youtu.be/YWtz38CqAMc).
-
-**3º Passo**: Concluindo
-
-Após a instalação da linguagem, deve-se instalar as bibliotecas [Pandas](https://pandas.pydata.org/), [Scipy](https://www.scipy.org/), [Numpy](http://www.numpy.org/) e [Matplotlib](https://matplotlib.org/). A instalação pode ser feita clicando em *install_libs.bat*.
-
-Uma maneira alternativa para instalar as dependências é execuntado as seguintes linhas de comando:
-```
-python -m pip install scipy matplotlib pandas numpy
-```
-# Linux
-
-[Dowload Linux](https://github.com/PyEst/PyEst/releases)
-
-Em ambiente linux, caso não esteja instalada a versão 3.5 da linguagem Python, pode-se fazer isso executando o script *install_libs.sh* via linha comando. Para isso, deve-se atribuir permissão ao arquivo com o comando *chmod +x install_libs.sh*. Feito isso, basta executar o script com *./install_libs.sh*.
-
-Uma maneira alternativa para instalar as dependências é execuntado as seguintes linhas de comando:
-
-```
-sudo apt-get install python3.5
-```
-
-```
-python3 -m pip install scipy matplotlib pandas numpy
+```mermaid
+flowchart LR
+    subgraph Arquitetura MVVM
+        M["Model<br/>stats/model.py<br/>(funções puras, sem GUI)"]
+        VM["ViewModel<br/>core/viewmodel.py<br/>(sinais Qt)"]
+        V["View<br/>ui/main_window.py<br/>(janelas, tabelas, gráficos)"]
+        M -->|resultado da computação| VM
+        VM -->|sinais: dados, tabela de resultado, texto| V
+        V -->|ações do usuário| VM
+    end
+    CSV["Arquivo CSV"] --> M
+    V -->|salvar .txt / .png / .svg / .pdf| OUT["Saída do usuário"]
 ```
 
-# Código Fonte
-Para ter acesso ao repositório com o código fonte da aplicação, basta clicar [aqui](https://github.com/PyEst/PyEst/releases).
+## Como funciona (passo a passo)
 
-# Dúvidas ou erros
+```mermaid
+sequenceDiagram
+    participant U as Usuária(o)
+    participant V as View (janela)
+    participant VM as ViewModel
+    participant M as Model
+    U->>V: Arquivo → Carregar Arquivo (diálogo)
+    V->>VM: csv_path = arquivo escolhido
+    VM->>M: load_csv()
+    M-->>VM: DataFrame completo
+    VM-->>V: data_changed (planilha + status bar)
+    U->>V: Menu → Média (ou outro cálculo)
+    V->>VM: compute_mean()
+    VM->>M: função estatística
+    M-->>VM: resultado (série/escalar/dict)
+    VM-->>V: result_table_ready + texto formatado
+    V-->>U: tabela de resultado estilo SPSS
+    U->>V: Gráficos → Plotar → Salvar gráfico
+    V-->>U: PNG / SVG / PDF
+```
 
-Qualquer dúvida ou notificação sobre o incorreto funcionamento da aplicação, mande-me um e-mail.
+## Desenvolvimento
 
-[jacksonosvaldo@live.com](mailto:jacksonosvaldo@live.com)
+O projeto usa **[uv](https://docs.astral.sh/uv/)** como gerenciador único
+(`pyproject.toml` + `uv.lock`; não há `requirements.txt`):
 
-# Referência
+```bash
+git clone https://github.com/PyEst/PyEst.git
+cd PyEst
+uv sync --group dev          # cria .venv com PyQt6, pandas, scipy etc.
+uv run pytest -q             # testes (headless)
+uv run python app.py         # roda a aplicação
+```
 
-> [BRAGA, Jackson Osvaldo da Silva](http://lattes.cnpq.br/9545832415473039). **PyEst**. Version 0.1. [S.l.: s.n.], 2018.
+Estrutura:
 
-# Citação
+```text
+source/
+  app.py            entry point (QApplication + MainWindow)
+  stats/model.py    Model: funções estatísticas puras e load_csv
+  core/viewmodel.py ViewModel: estado (CSV/DataFrame) e sinais Qt
+  ui/main_window.py View: menus, tabela de dados, tabelas de resultados, gráficos
+tests/              pytest do Model e da View/ViewModel (headless)
+dev/                dados de exemplo para teste manual
+.github/workflows/  CI (testes) e Release (executáveis Linux/Windows)
+```
 
-Com autor no texto: ... Braga (2018)
+Para gerar o executável localmente (um único arquivo `--onefile`):
 
-Com autor entre parênteses: ... (BRAGA, 2018)
+```bash
+uv run pyinstaller --onefile --name PyEst --paths source --collect-all PyQt6 source/app.py
+```
 
-# Publicações
+## CI e releases
+
+- **CI** (`.github/workflows/ci.yml`): roda em todo push/PR — instala com `uv` e executa `pytest`.
+- **Release** (`.github/workflows/release.yml`): disparada por tag `v*` **ou manualmente**
+  (Actions → Release → *Run workflow*, informando a tag — ela é criada automaticamente).
+  O build gera `PyEst-linux.zip` (Ubuntu 22.04, glibc compatível) e `PyEst-windows.zip`,
+  anexados à release no GitHub.
+
+## Dúvidas ou erros
+
+Qualquer dúvida ou problema de funcionamento: [jacksonosvaldo@live.com](mailto:jacksonosvaldo@live.com)
+ou pelo [GitHub Issues](https://github.com/PyEst/PyEst/issues).
+
+## Referência e citações
+
+> BRAGA, Jackson Osvaldo da Silva. **PyEst**. Version 0.1. [S.l.: s.n.], 2018.
+
+Com autor no texto: ... Braga (2018) · Com autor entre parênteses: ... (BRAGA, 2018)
+
+### Publicações
 
 BRAGA, J. O.; CAMPOS, L. D. [**PyEst**: Software Estatístico Desenvolvido em Python](https://github.com/PyEst/pyest.github.io/blob/master/pub/I%20JORNADA%20DE%20TECNOLOGIA%20DA%20INFORMAÇÃO%20DA%20UFRA.pdf). 2018. (Apresentação de Trabalho/Comunicação).
 
-UNIVERSIDADE FEDERAL RURAL DA AMAZÔNIA. **PyEst - Software Estatístico Desenvolvido em Python - Jackson Osvaldo da Silva Braga**. Capanema, Pará, 10 jun. 2019. Disponível em: [https://bit.ly/2IAAIF6](https://bit.ly/2IAAIF6).
+UNIVERSIDADE FEDERAL RURAL DA AMAZÔNIA. **PyEst - Software Estatístico Desenvolvido em Python - Jackson Osvaldo da Silva Braga**. Capanema, Pará, 10 jun. 2019. Disponível em: <https://bit.ly/2IAAIF6>.
