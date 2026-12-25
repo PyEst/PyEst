@@ -24,7 +24,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Criar e enviar a tag
         run: |
           git config user.name "github-actions[bot]"
@@ -46,10 +46,10 @@ jobs:
             asset: PyEst-windows.zip
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref }}
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@v10
       - name: Instalar bibliotecas do Qt (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1
@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           uv run python -c "import zipfile, glob, os; exe = glob.glob('dist/PyEst*')[0]; name = 'PyEst-windows.exe' if '${{ matrix.os }}' == 'windows-latest' else 'PyEst'; z = zipfile.ZipFile('${{ matrix.asset }}', 'w', zipfile.ZIP_DEFLATED); z.write(exe, name); z.close(); print('${{ matrix.asset }}', os.path.getsize('${{ matrix.asset }}'))"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.asset }}
@@ -72,10 +72,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           name: ${{ inputs.tag || github.ref_name }}
