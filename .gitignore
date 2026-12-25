@@ -111,3 +111,6 @@ build/
 dist/
 *.spec
 dev/*.png
+
+# Artigo cientifico (nao versionar)
+artigo/
