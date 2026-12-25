@@ -1,14 +1,40 @@
 name: Release
 
+# Disparo automático: push de tag v* | Disparo manual: Actions → Release → Run workflow (informe a tag)
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release (ex.: v1.0.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Marcar como pré-lançamento"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  create-tag:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criar e enviar a tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag "${{ inputs.tag }}"
+          git push origin "${{ inputs.tag }}"
+
   build:
+    needs: create-tag
+    if: always()
     strategy:
       matrix:
         include:
@@ -21,7 +47,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: astral-sh/setup-uv@v4
+      - name: Instalar bibliotecas do Qt (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1
       - name: Instalar dependências
         run: uv sync --group dev
       - name: Gerar executável (PyInstaller)
@@ -32,7 +63,7 @@ jobs:
         shell: bash
         run: |
           if [ "${{ matrix.os }}" = "windows-latest" ]; then mv dist/PyEst.exe dist/PyEst-windows.exe; fi
-          cd dist && zip -r "../${{ matrix.asset }}" PyEst* 
+          cd dist && zip -r "../${{ matrix.asset }}" PyEst*
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
@@ -47,5 +78,8 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: ${{ inputs.tag || github.ref_name }}
+          prerelease: ${{ inputs.prerelease || false }}
           files: "*.zip"
           generate_release_notes: true
