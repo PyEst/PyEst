@@ -13,7 +13,27 @@ análise de dados tabulados (CSV).
 > Os links acima apontam **sempre para a release mais recente**: baixar
 > `releases/latest/download/...` dispensa procurar a versão certa na página de releases.
 
-![PyEst — tabela de dados do CSV de exemplo e tabela de correlação](assets/captura.png)
+## Visão geral do sistema
+
+### 1. Janela principal — dados e resultados em tabelas
+
+![PyEst: tabela de dados do CSV de exemplo e tabela de correlação](assets/captura.png)
+
+### 2. Gráficos — barras com seleção de tipo e variável
+
+![PyEst: gráfico de barras da variável peso, com botões Plotar e Salvar gráfico](assets/graficos.png)
+
+### 3. Gráficos — dispersão (altura × peso)
+
+![PyEst: gráfico de dispersão entre altura (X) e peso (Y)](assets/graficos-dispersao.png)
+
+### 4. Regressão linear — seleção das variáveis X e Y
+
+![PyEst: diálogo de regressão linear com Eixo X = altura e Eixo Y = peso](assets/regressao.png)
+
+### 5. Regressão linear — resultado em tabela
+
+![PyEst: resultado da regressão linear (inclinação, intercepto, equação e R²) em tabela](assets/regressao-resultado.png)
 
 ## Download (sempre a última versão)
 
