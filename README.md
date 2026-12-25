@@ -13,6 +13,8 @@ análise de dados tabulados (CSV).
 > Os links acima apontam **sempre para a release mais recente**: baixar
 > `releases/latest/download/...` dispensa procurar a versão certa na página de releases.
 
+![PyEst — tabela de dados do CSV de exemplo e tabela de correlação](assets/captura.png)
+
 ## Download (sempre a última versão)
 
 | Plataforma | Arquivo | Link direto |
@@ -28,7 +30,7 @@ Não é preciso instalar Python nem nenhuma biblioteca: descompacte e execute o 
 ## O que a aplicação faz
 
 1. **Carrega um CSV** (primeira linha = nomes das colunas, sem espaços/acento nas
-   variáveis) e mostra a planilha completa em uma **tabela estilo SPSS**.
+   variáveis) e mostra a planilha completa em uma **tabela de dados**.
 2. **Calcula estatísticas** pelos menus: tendência central (média, mediana, quantil,
    moda), dispersão (amplitude, variância, desvio padrão, desvio absoluto,
    covariância, correlação) e inferência (regressão linear com seleção de X/Y).
@@ -72,7 +74,7 @@ sequenceDiagram
     VM->>M: função estatística
     M-->>VM: resultado (série/escalar/dict)
     VM-->>V: result_table_ready + texto formatado
-    V-->>U: tabela de resultado estilo SPSS
+    V-->>U: tabela de resultado formatada
     U->>V: Gráficos → Plotar → Salvar gráfico
     V-->>U: PNG / SVG / PDF
 ```
