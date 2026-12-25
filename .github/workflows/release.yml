@@ -62,8 +62,7 @@ jobs:
       - name: Empacotar artefato
         shell: bash
         run: |
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then mv dist/PyEst.exe dist/PyEst-windows.exe; fi
-          cd dist && zip -r "../${{ matrix.asset }}" PyEst*
+          uv run python -c "import zipfile, glob, os; exe = glob.glob('dist/PyEst*')[0]; name = 'PyEst-windows.exe' if '${{ matrix.os }}' == 'windows-latest' else 'PyEst'; z = zipfile.ZipFile('${{ matrix.asset }}', 'w', zipfile.ZIP_DEFLATED); z.write(exe, name); z.close(); print('${{ matrix.asset }}', os.path.getsize('${{ matrix.asset }}'))"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
