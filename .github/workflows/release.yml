@@ -38,7 +38,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             artifact: PyEst-linux
             asset: PyEst-linux.zip
           - os: windows-latest
@@ -58,7 +58,7 @@ jobs:
       - name: Gerar executável (PyInstaller)
         shell: bash
         run: |
-          uv run pyinstaller --onefile --name PyEst --paths source --distpath dist --workpath build/pyi --specpath build source/app.py
+          uv run pyinstaller --onefile --name PyEst --paths source --collect-all PyQt6 --distpath dist --workpath build/pyi --specpath build source/app.py
       - name: Empacotar artefato
         shell: bash
         run: |
